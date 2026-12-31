@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something Worth Exploring</title>
+<meta name="claude:search" content="Halaman cerita interaktif dari Rifki untuk Lia bertema pendakian. Pembaca melewati sepuluh pos lalu menjawab pertanyaan di puncak.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14323a;--sky:#dcebea;--leaf:#2f6b57;--sun:#f2b84b;--paper:#fbfdfc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.65 "Nunito Sans",sans-serif}
+main{max-width:34rem;margin:auto;padding:2rem 1.25rem}
+h1,h2{font-family:Fraunces,serif;line-height:1.2;font-weight:600}
+h1{font-size:2.3rem;margin:.5rem 0}
+svg{width:100%;display:block}
+section{display:none;background:var(--paper);border-radius:1.5rem 1.5rem .3rem .3rem;padding:1.5rem;margin-top:1rem}
+section.on{display:block}
+h2{margin-top:0;color:var(--leaf)}
+button{font:700 1rem "Nunito Sans",sans-serif;border:2px solid var(--sun);border-radius:2rem;padding:.7rem 1.3rem;margin:.4rem .4rem 0 0;background:var(--sun);color:#14323a;cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.game button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.book{writing-mode:vertical-rl;border-radius:.3rem;height:13rem;padding:1rem .7rem;vertical-align:bottom}
+.book.picked{transform:translateY(-.8rem);outline:4px solid var(--leaf)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cloud{font-size:2rem;background:transparent}
+progress{width:100%;accent-color:var(--leaf)}
+.fall{position:fixed;top:-2rem;font-size:1.5rem;pointer-events:none;animation:fl 2.8s linear both}@keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.shake,.fall{animation:none}.fall{display:none}}
+details{margin-top:1.5rem}summary{cursor:pointer;font-weight:700}
+
+body{min-height:100vh;--a:#fff3c4;--b:#ffd6e0;background:linear-gradient(var(--a),var(--b)) fixed;transition:background .5s}
+svg{display:none}
+#stage{position:relative;height:11rem;overflow:hidden;border-radius:1.5rem;background:#fff9;text-align:center}
+#stage b{position:absolute;top:.6rem;left:0;right:0}
+#stage .big{position:absolute;bottom:2.2rem;left:0;right:0;font-size:4.5rem;animation:pop .7s both}
+#stage .me{position:absolute;bottom:.3rem;font-size:2rem;left:6%;transition:left 1s ease}
+#stage .fly{position:absolute;font-size:1.6rem;animation:float 3s ease-in-out infinite alternate}
+section.on{animation:slide .6s both}
+button{transition:transform .15s}button:active{transform:scale(.9)}
+.cloud{animation:float 1.6s ease-in-out infinite alternate}
+@keyframes slide{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes float{from{transform:translateY(-8px)}to{transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){#stage *,section.on,.cloud{animation:none!important;transition:none}}
+main{overflow:hidden}
+
+#map .node.now::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff4f8b;animation:wave 1.4s ease-out infinite}@keyframes wave{to{transform:scale(2.3);opacity:0}}
+#map{position:relative;height:58rem;border-radius:1.5rem;background:linear-gradient(#cdeeff 0 12%,#c9f2cf 12% 34%,#bde8f5 34% 52%,#ffe8b0 52% 70%,#ffd0a8 70% 87%,#f5b8b0 87%);overflow:hidden}
+#map svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+#map .node{position:absolute;width:4rem;height:4rem;margin:-2rem 0 0 -2rem;padding:0;border:4px solid #fff;border-radius:50%;font-size:1.4rem;background:#46c95a;color:#fff;box-shadow:0 6px 0 #2b8a3c}
+#map .node.now{background:#ff4f8b;box-shadow:0 6px 0 #b72660;animation:beat .8s ease-in-out infinite alternate}
+#map .node:disabled{background:#b9b3cc;box-shadow:0 6px 0 #8b85a0}
+#map span{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+#map .deco{font-size:2rem;animation:float 2.5s ease-in-out infinite alternate}
+#map .av{font-size:2.4rem;z-index:2;transition:left 1.2s ease,top 1.2s ease}
+@keyframes beat{to{transform:scale(1.18)}}
+#stage[hidden],#map[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#map *{animation:none!important;transition:none!important}}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}#tiles button{margin:0;font-size:1.8rem;border-radius:1rem}#pdf{font-weight:700;color:var(--leaf)}
+</style>
+</head>
+<body>
+<main>
+<h1>Something Worth Exploring</h1>
+<p>Lia, ini survei gabungan dua pejuang skripsi: dari lapisan bumi paling dalam sampai permukaan. sepuluh pos, sekali duduk selesai, tanpa revisi.</p>
+<button id="back" class="alt" hidden>&larr; Peta</button>
+<div id="map"></div>
+<div id="stage" aria-hidden="true"></div>
+<svg viewBox="0 0 320 130" role="img" aria-label="Gunung, danau, dan matahari">
+<circle id="sun" cx="160" cy="95" r="22" fill="#f2b84b" style="transition:transform .8s"/>
+<path d="M0 100L70 40L125 90L150 75L235 20L320 100Z" fill="#2f6b57"/>
+<rect y="100" width="320" height="30" fill="#4d8f9c"/>
+</svg>
+
+<section>
+<h2>Pos 1: tinjauan pustaka</h2>
+<p>Kamu suka historical fiction, dan favoritmu <i>Ronggeng Dukuh Paruk</i>. Temuan ini menarik, dan peneliti ingin dengar alasannya langsung dari narasumber.</p>
+<p>Kalau kita punya cerita sendiri, aku pengin bab-babnya disusun bareng.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 2: kendala lapangan</h2>
+<p>Data menunjukkan agenda main dan nonton Dune tertunda, dengan variabel pengganggu berupa cuaca.</p>
+<p>Sabar ya. Semoga cuacanya cepat membaik, dan kalau boleh, suatu hari aku ikut nemenin.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 3: batasan masalah</h2>
+<p>Responden lebih suka film sekali duduk selesai daripada yang berseri.</p>
+<p>Jadi penelitian ini nggak pakai kode bersambung. Di puncak, kesimpulannya aku sampaikan langsung.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 4: uji sampel seblak</h2>
+<p>Katamu aku harus cobain seblak yang Sunda banget. Aku catat, dan aku maunya ditemenin kamu.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 5: lokasi penelitian</h2>
+<p>Ada lokasi yang pengin kamu datengin bareng seseorang. Peneliti mengajukan diri.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 6: definisi operasional</h2>
+<p>Sejak obrolan selera musik itu, ada satu julukan yang susah aku lupain.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 7: studi literatur musik</h2>
+<p>Kamu sering dengerin mereka. Aku pengin kenal lagunya lebih banyak.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 8: observasi lapangan</h2>
+<p>Aku baru tahu Undip ada senam tutup mata. Sekarang giliranmu dites.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 9: uji kesamaan</h2>
+<p>Ternyata urusan warna nasgor kita sepemikiran.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 10: analisis kebutuhan</h2>
+<p>Aku inget yang kamu bilang soal love language.</p>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Pos 11: treasure hunt</h2>
+<div id="hunt"><p id="hint" aria-live="polite">Ada peti berisi dokumen rahasia. Cari 3 kuncinya dulu.</p><div id="tiles"></div><p><a id="pdf" href="amdal.pdf" download hidden>📜 Peti terbuka! Unduh laporan AMDAL (PDF)</a></p></div>
+<button data-go>Selesai, balik ke peta</button>
+</section>
+
+<section>
+<h2>Puncak: the honest part</h2>
+<p>Lia, I'll be honest with you: <b>I have a crush on you.</b></p>
+<p>Yang aku suka bukan cuma serunya chat, tapi caramu cerita, nanya balik, dan tetap serius sama hal yang penting buatmu.</p>
+<p>Aku biasa baca apa yang tersembunyi di bawah permukaan, kamu belajar jaga apa yang ada di atasnya. Kayaknya kita bisa jadi tim yang pas.</p>
+<p>Aku pengin kita saling kenal lebih dalam, jadi teman pulang cerita, teman tumbuh, and hopefully, something more. Distance included.</p>
+<p><b>Would you like to see where this goes, with me?</b> No rush. Your pace matters to me.</p>
+<button data-a=".">Yes, I'd love to</button>
+<button class="alt" data-a=".">Let's take it slow</button>
+<p id="out" aria-live="polite"></p>
+<p><a id="send" target="_blank" rel="noopener" hidden>Kirim jawaban lewat WhatsApp</a></p>
+<p>Aku nggak bisa janji semuanya bakal gampang. Yang bisa aku janjikan: hadir dengan jujur, mendengarkan sungguh-sungguh, dan menghargai duniamu tanpa minta kamu jadi orang lain.</p>
+<p>Di antara semua hal yang random belakangan ini, obrolan sama kamu jadi bagian yang paling aku tunggu. Whatever your answer is, I'm glad I got to know you.</p>
+</section>
+</main>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0;
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>document.getElementById('out').textContent=b.dataset.a);
+const el=(t,p,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.appendChild(e);return e};
+function game(n,hint){const next=s[n].querySelector('[data-go]');next.hidden=true;const box=document.createElement('div');box.className='game';s[n].insertBefore(box,next);el('p',box,hint).style.fontWeight=700;const row=el('div',box);const msg=el('p',box);msg.setAttribute('aria-live','polite');return{row,msg,win:t=>{msg.textContent=t;next.hidden=false}}}
+
+const a=game(0,'Ambil buku favoritmu dari rak:');
+['Bumi Manusia','Ronggeng Dukuh Paruk','Laut Bercerita'].forEach((t,k)=>{const b=el('button',a.row,t,'book');b.onclick=()=>{if(k===1){b.classList.add('picked');a.win('Betul! Lihat, aku inget kan?')}else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');a.msg.textContent='Bagus juga, tapi bukan itu favoritmu.'}}});
+
+const w=game(1,'Usir semua awan biar kamu bisa main:');let left=6;
+for(let k=0;k<6;k++){const b=el('button',w.row,'🌧️','cloud');b.setAttribute('aria-label','Usir awan');b.onclick=()=>{b.textContent='☀️';b.disabled=true;if(!--left)w.win('Cerah! Semoga rencana mainmu nggak jadi wacana lagi.')}}
+
+const f=game(2,'Tahan tombol sampai filmnya tamat. Sekali duduk, nggak boleh dilepas!');
+const bar=el('progress',f.row);bar.max=100;bar.value=0;const h=el('button',f.row,'🎬 Tahan untuk nonton');let t,done=false;
+const scene=['Adegan 1: kenalan.','Adegan 2: pindah ke WA.','Adegan 3: good morning tiap hari.','Ending: ada di puncak.'];
+const start=()=>{if(done||t)return;t=setInterval(()=>{bar.value+=1;f.msg.textContent=scene[Math.min(3,Math.floor(bar.value/26))];if(bar.value>=100){done=true;clearInterval(t);f.win('Tamat. Tanpa season 2.')}},45)};
+const stop=()=>{clearInterval(t);t=null;if(!done){bar.value=0;f.msg.textContent='Yah, kepotong. Ulang dari awal ya.'}};
+h.onpointerdown=start;h.onpointerup=h.onpointerleave=h.onpointercancel=()=>{if(t)stop()};
+h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();start()}};h.onkeyup=()=>{if(t)stop()};h.oncontextmenu=e=>e.preventDefault();
+
+const c=game(3,'Aku pesan level apa?');
+['Aman aja','Pedes sedang','Pedes gacoan'].forEach(m=>{const b=el('button',c.row,m,'alt');b.onclick=()=>c.win(m+', siap. Nanti neng yang pilihin tempatnya ya.')});
+
+const p=game(4,'Tandai dua tempat impianmu:');const got=new Set();
+['Ranu Kumbolo','Pantai Kuta','Wae Rebo','Malioboro'].forEach(n=>{const b=el('button',p.row,n,'alt');b.onclick=()=>{if(n==='Ranu Kumbolo'||n==='Wae Rebo'){b.textContent='\ud83d\udccd '+n;got.add(n);if(got.size===2)p.win('Dua-duanya ketemu. Masuk rencana ya.');else p.msg.textContent='Satu lagi!'}else p.msg.textContent='Itu boleh juga, tapi bukan yang kamu sebut.'}});
+
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=document.getElementById('send');a.href='https://wa.me/?text='+encodeURIComponent('Rifki, aku udah sampai puncak. Jawabanku: '+b.textContent);a.hidden=false;document.getElementById('out').textContent='Kirim jawabanmu ke Rifki lewat tombol di bawah ya.'}));
+
+document.querySelector('[data-a]').addEventListener('click',()=>{for(let k=0;k<30;k++){const c=el('span',document.body,['💛','🌸','✨'][k%3],'fall');c.style.left=Math.random()*95+'vw';c.style.animationDelay=Math.random()+'s';setTimeout(()=>c.remove(),4000)}});
+
+function quiz(n,hint,opts,ok,win,no){const q=game(n,hint),set=new Set();opts.forEach(o=>{const b=el('button',q.row,o,'alt');b.onclick=()=>{if(!ok.includes(o)){q.msg.textContent=no;return}set.add(o);b.className='';if(set.size===ok.length)q.win(win);else q.msg.textContent='Satu lagi!'}})}
+quiz(5,'Kontak kamu aku ancam kasih nama apa?',['Lia Cantik','Lia Dangdut','Lia Teknik'],['Lia Dangdut'],'Hehe. Tenang, sayang banget sama julukannya.','Bukan, yang itu terlalu normal.');
+quiz(6,'Pilih dua yang sering kamu dengerin:',['Maliq','Perunggu','Kahitna','Tulus'],['Maliq','Kahitna'],'Betul. Perunggu sama Tulus itu jatahku.','Itu lebih ke playlist-ku.');
+const g=game(7,'Hafalin gerakannya, lalu tutup mata (ulangi):');const moves=['⬅️','⬆️','➡️','⬇️'];let seq=[],pos=0;
+const go=el('button',g.row,'Lihat gerakan');const pads=moves.map(m=>{const b=el('button',g.row,m,'alt');b.disabled=true;b.onclick=()=>{if(m!==seq[pos]){g.msg.textContent='Tabrakan! Remed ya.';pads.forEach(x=>x.disabled=true);return}if(++pos===seq.length){g.win('Lulus tanpa nyontek!');pads.forEach(x=>x.disabled=true);go.disabled=true}else g.msg.textContent='Benar, lanjut...'};return b});
+go.onclick=()=>{seq=[0,1,2,3].map(()=>moves[Math.floor(Math.random()*4)]);pos=0;go.disabled=true;pads.forEach(x=>x.disabled=true);g.msg.textContent=seq.join(' ');setTimeout(()=>{g.msg.textContent='Sekarang ulangi!';pads.forEach(x=>x.disabled=false);go.disabled=false},3000)};
+quiz(8,'Nasgor yang dicari itu warnanya?',['Merah','Coklat','Hijau'],['Coklat'],'Cocok. Kapan-kapan kita berburu nasgor coklat.','Waduh, bukan itu.');
+quiz(9,'Pilih dua love language kamu:',['Words of affirmation','Gifts','Act of service','Physical touch'],['Words of affirmation','Act of service'],'Kalau gitu: kamu lucu, rajin, dan aku seneng banget tiap ngobrol sama kamu.','Katamu semuanya sih, tapi ada dua yang paling.');
+
+const places=[['Perpustakaan','📚','📖','#fff3c4','#ffd6a5'],['Jalanan Semarang','🏙️','🌧️','#d6f0ff','#c9d9ff'],['Bioskop','🎬','🍿','#ffe0f0','#e5d4ff'],['Warung seblak','🍜','🌶️','#ffe3d1','#ffc2b4'],['Ranu Kumbolo','🏕️','🦋','#d9f7e8','#bfe9ff'],['Ruang chat','📱','💬','#e8ffd6','#c5f2e0'],['Studio musik','🎧','🎵','#efe0ff','#ffd6f5'],['Lapangan Undip','🤸','🙈','#fff6b8','#cdf5c0'],['Gerobak nasgor','🍳','✨','#ffedc2','#ffd59e'],['Taman hati','🌷','💗','#ffe0e9','#ffc8dd'],['Ruang arsip','🗝️','✨','#f3e6c8','#d9e8d0'],['Ruang sidang','🎓','🎉','#fff1b8','#ffd1dc']];
+const stage=document.getElementById('stage');
+function pindah(k){const [name,big,fly,c1,c2]=places[k];stage.textContent='';el('b',stage,name);el('span',stage,big,'big');for(let j=0;j<5;j++){const x=el('span',stage,fly,'fly');x.style.left=(4+j*21)+'%';x.style.top=(25+(j%2)*25)+'%';x.style.animationDelay=(-j*.6)+'s'}const me=el('span',stage,'🛵','me');me.style.transform='scaleX(-1)';me.style.left=(k?(k-1)*7.6+2:2)+'%';void me.offsetWidth;me.style.left=(k*7.6+2)+'%';document.body.style.setProperty('--a',c1);document.body.style.setProperty('--b',c2)}
+pindah(0);
+
+const map=document.getElementById('map'),back=document.getElementById('back');let open=0,prev=0;
+const pt=k=>[[50,76,50,24][k%4],94-k*8];
+function home(){s.forEach(x=>x.classList.remove('on'));stage.hidden=back.hidden=true;map.hidden=false;
+map.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="#ff8fb8" stroke-width="6" stroke-dasharray="10 10" vector-effect="non-scaling-stroke"/></svg>';
+map.querySelectorAll('polyline').forEach(l=>l.setAttribute('points',s.map((_,k)=>pt(k).join(',')).join(' ')));
+['🌳','☁️','🌱','💧','♻️','📡','🪨','🌋'].forEach((d,k)=>{const e=el('span',map,d,'deco');e.style.left=(k%2?12:88)+'%';e.style.top=(8+k*11.5)+'%';e.style.animationDelay=(-k*.4)+'s'});
+s.forEach((_,k)=>{const [x,y]=pt(k),n=el('button',map,k===11?'💌':k+1,'node'+(k===open?' now':''));n.style.left=x+'%';n.style.top=y+'%';n.disabled=k>open;n.setAttribute('aria-label','Pos '+(k+1));n.onclick=()=>masuk(k);if(k<open){const st=el('span',map,'⭐⭐⭐');st.style.left=x+'%';st.style.top=(y-4)+'%'}});
+const av=el('span',map,'🛵','av'),put=k=>{const [x,y]=pt(k);av.style.left=(x+(x>60?-17:17))+'%';av.style.top=y+'%'};put(prev);void av.offsetWidth;put(open);prev=open;
+map.querySelector('.now').scrollIntoView({block:'center'})}
+function masuk(k){i=k;map.hidden=true;stage.hidden=back.hidden=false;s[k].classList.add('on');pindah(k);window.scrollTo(0,0)}
+back.onclick=home;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{open=Math.max(open,i+1);home()});
+home();
+
+const tiles=document.getElementById('tiles'),keys=new Set();while(keys.size<3)keys.add(Math.floor(Math.random()*9));let found=0;
+['🪨','🌳','💧','🌋','🌱','📡','☁️','♻️','🧭'].forEach((e,k)=>{const b=el('button',tiles,e,'alt');b.setAttribute('aria-label','Kotak '+(k+1));b.onclick=()=>{b.disabled=true;const hit=keys.has(k);b.textContent=hit?'🔑':'🕳️';if(hit)found++;const h=document.getElementById('hint');h.textContent=found===3?'Tiga kunci lengkap!':'Kunci ditemukan: '+found+' dari 3';if(found===3){document.getElementById('pdf').hidden=false;tiles.querySelectorAll('button').forEach(x=>x.disabled=true)}}});
+</script>
+</body>
+</html>
